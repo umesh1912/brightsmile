@@ -1,0 +1,80 @@
+:root {
+  --ink: #10282b;
+  --acc: #1f5c57;
+  --hi: #d9f26b;
+  --tint: #ddefe9;
+  --bg: #f4f2ec;
+  --sub: #4e5f60;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s;
+}
+*, *::before, *::after { box-sizing: border-box; }
+a { color: var(--ink); text-decoration: none; }
+a:hover { color: var(--acc); }
+input, textarea, button, select { font-family: 'DM Sans', system-ui, sans-serif; }
+img { max-width: 100%; }
+
+/* Hover helpers. Inline styles win over normal rules, so these use !important. */
+.h-dark:hover { background: var(--acc) !important; color: #fff !important; }
+.h-white:hover { background: #fff !important; }
+.h-page:hover { background: var(--bg) !important; }
+.h-tint:hover { background: var(--tint) !important; }
+.h-glass:hover { background: rgba(255, 255, 255, 0.08) !important; color: #fff !important; }
+.h-lift { transition: transform 0.25s, box-shadow 0.25s; }
+.h-lift:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0, 0, 0, 0.1); }
+.h-zoom img { transition: transform 0.4s; }
+.h-zoom:hover img { transform: scale(1.04); }
+
+.field {
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: var(--bg);
+  font-size: 15px;
+  color: var(--ink);
+  outline: none;
+  width: 100%;
+}
+.field:focus { border-color: var(--acc); background: #fff; }
+textarea.field { height: auto; padding: 14px 16px; resize: vertical; }
+select.field { padding: 0 14px; }
+
+.photo-credit {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(4px);
+}
+.photo-credit a { color: inherit; }
+.photo-credit a:hover { color: inherit; text-decoration: underline; }
+
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* Image fallback: if a photo fails to load, show a themed panel instead of a broken image. */
+.ph { background: var(--tint) linear-gradient(135deg, color-mix(in srgb, var(--acc) 22%, transparent), transparent 70%); }
+img.img-failed { visibility: hidden; }
+.img-failed-wrap .photo-credit { display: none; }
