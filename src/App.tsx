@@ -14,7 +14,7 @@ import Book from './pages/Book';
 /** Site-level toggles (the "Tweaks" panel in the design prototype). */
 const CONFIG = { showTopBar: true, showFloatingCards: true };
 const MOBILE_BREAKPOINT = 1080;
-const THEME_KEY = 'northgate-theme';
+const THEME_KEY = 'brightsmile-theme';
 const KNOWN = ['home', 'specialties', 'about', 'team', 'facilities', 'reviews', 'contact', 'book'];
 
 const readTheme = () => {
@@ -51,7 +51,7 @@ export default function App() {
 
   useEffect(() => {
     const name = sp?.name || dr?.name || (page === 'home' ? '' : page[0].toUpperCase() + page.slice(1));
-    document.title = (name ? name + ' · ' : '') + 'Northgate Dental Specialists';
+    document.title = (name ? name + ' · ' : '') + 'New Brighter Smiles';
   }, [page, sp, dr]);
 
   let content;

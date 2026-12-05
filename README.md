@@ -1,6 +1,8 @@
-# Northgate Dental — website
+# New Brighter Smiles — website
 
-React 18 + TypeScript + Vite implementation of the Claude Design handoff `project/Northgate Dental v4.dc.html`.
+React 18 + TypeScript + Vite site, built from the Claude Design handoff "Northgate Dental v4" and rebranded as New Brighter Smiles.
+
+Typography: headings in Playfair Display (`--display`), body text in Source Sans 3 (`--body`, the current Google Fonts name for Source Sans Pro). Both are set in `src/styles.css` and loaded in `index.html`.
 
 ```bash
 npm install
@@ -26,4 +28,4 @@ Site toggles (top bar, floating "next available" card) are in `CONFIG` in `src/A
 - The contact form does not submit anywhere — see the TODO in `pages/Contact.tsx`.
 - Doctor photos are Unsplash stock models, not real staff. Doctor languages/years (except Dr. Marsh's 18), the About timeline and values,
   facility amenities/transit notes, "signs you may need it" lists and the rating breakdown are invented.
-- Phone numbers use the fictional 555 range.
+- Phone numbers use the fictional 555 range, and the San Francisco address, hours, doctors and reviews all come from the prototype. Replace them with New Brighter Smiles' real details (they live in `src/data.ts`, plus a few strings in the pages).

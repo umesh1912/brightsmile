@@ -9,11 +9,11 @@ export function Reviews() {
       <div style={{ ...wrap, ...col(48) }}>
         <div style={{ ...col(18), maxWidth: 780 }}>
           <Crumbs items={[['Home', '#/'], ['Reviews']]} />
-          <h1 style={h1Style('clamp(40px,6vw,76px)')}><Split a="What our patients" b="say." /></h1>
+          <h1 style={h1Style('clamp(34px,5.1vw,64.6px)')}><Split a="What our patients" b="say." /></h1>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' }}>
           <div style={{ flex: '1 1 300px', background: HI, color: INK, borderRadius: 32, padding: 32, ...col(18), position: 'sticky', top: 104 }}>
-            <div style={{ fontSize: 72, fontWeight: 700, letterSpacing: '-0.06em', lineHeight: 1 }}>4.9</div>
+            <div style={{ fontSize: 61, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em', lineHeight: 1 }}>4.9</div>
             <div style={{ fontSize: 15, fontWeight: 500 }}>★★★★★ · 1,240 Google reviews</div>
             <div style={col(8)}>
               {RATING_BARS.map(([s, w]) => (
@@ -76,7 +76,7 @@ export function Contact() {
       <div style={{ ...wrap, ...col(48) }}>
         <div style={{ ...col(18), maxWidth: 780 }}>
           <Crumbs items={[['Home', '#/'], ['Contact']]} />
-          <h1 style={h1Style('clamp(40px,6vw,76px)')}><Split a="Visit us in" b="Union Square." /></h1>
+          <h1 style={h1Style('clamp(34px,5.1vw,64.6px)')}><Split a="Visit us in" b="Union Square." /></h1>
         </div>
         <div style={grid(440, 16)}>
           <div style={{ ...col(16), minWidth: 0 }}>
@@ -103,7 +103,7 @@ export function Contact() {
               </div>
             </div>
             <div style={{ flex: 1, minHeight: 300, borderRadius: 28, overflow: 'hidden' }}>
-              <iframe title="Map to Northgate Dental Specialists" loading="lazy"
+              <iframe title="Map to New Brighter Smiles" loading="lazy"
                 src="https://www.openstreetmap.org/export/embed.html?bbox=-122.4135%2C37.7865%2C-122.4035%2C37.7920&layer=mapnik&marker=37.78935%2C-122.40855"
                 style={{ width: '100%', height: '100%', minHeight: 300, border: 0, display: 'block', filter: 'grayscale(.4)' }} />
             </div>
@@ -113,7 +113,7 @@ export function Contact() {
             {!sent ? (
               <>
                 <div style={col(4)}>
-                  <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: '-0.03em' }}>Send us a message</span>
+                  <span style={{ fontSize: 22, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em' }}>Send us a message</span>
                   <span style={{ fontSize: 14, color: SUB }}>Our front desk replies within one business day.</span>
                 </div>
                 <div style={grid(200, 16)}>

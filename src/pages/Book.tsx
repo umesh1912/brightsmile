@@ -8,7 +8,7 @@ import { ACC, BG, Crumbs, HI, INK, Icon, P, SUB, Split, TINT, col, grid, h1Style
 
 const BD = 'rgba(0,0,0,.12)';
 const sel = (on: boolean): CSSProperties => ({ background: on ? INK : '#fff', border: `1px solid ${on ? 'transparent' : BD}`, color: on ? '#fff' : INK });
-const stepTitle: CSSProperties = { fontSize: 26, fontWeight: 700, letterSpacing: '-0.03em' };
+const stepTitle: CSSProperties = { fontSize: 22, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em' };
 const label: CSSProperties = { display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, fontWeight: 500 };
 const STEPS = ['Service', 'Dentist', 'Date & time', 'Details', 'Confirm'];
 
@@ -57,7 +57,7 @@ export default function Book({ b, setBooking }: { b: Booking; setBooking: Dispat
       <div style={{ ...wrap, ...col(32) }}>
         <div style={{ ...col(14), padding: '0 8px' }}>
           <Crumbs items={[['Home', '#/'], ['Book an appointment']]} />
-          <h1 style={h1Style('clamp(36px,5vw,64px)')}><Split a="Book your visit" b="in about a minute." /></h1>
+          <h1 style={h1Style('clamp(30.6px,4.2vw,54.4px)')}><Split a="Book your visit" b="in about a minute." /></h1>
         </div>
 
         {b.done ? <Done b={b} sumRows={sumRows} specName={specName} onReset={() => setBooking(blankBooking())} /> : (
@@ -299,12 +299,12 @@ function StepWhen({ b, setB }: StepProps) {
 }
 
 function Done({ b, sumRows, specName, onReset }: { b: Booking; sumRows: { k: string; v: string }[]; specName: string; onReset: () => void }) {
-  const gcal = googleCalUrl(b, `${specName} – Northgate Dental`, `${CLINIC.street}, ${CLINIC.city}`);
+  const gcal = googleCalUrl(b, `${specName} – New Brighter Smiles`, `${CLINIC.street}, ${CLINIC.city}`);
   return (
     <div style={{ background: '#fff', borderRadius: 40, padding: 'clamp(32px,6vw,72px) clamp(20px,5vw,64px)', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 18, maxWidth: 820, width: '100%', margin: '0 auto' }}>
       <div style={iconBox(80, 999, HI, INK)}><Icon d={P.check} size={36} sw={2.4} /></div>
       <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: '.08em', color: ACC }}>BOOKING {b.ref}</span>
-      <h2 style={{ margin: 0, fontSize: 'clamp(28px,4vw,44px)', fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1.05 }}>You’re booked, {b.f.name.trim().split(' ')[0]}.</h2>
+      <h2 style={{ margin: 0, fontSize: 'clamp(23.8px,3.4vw,37.4px)', fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em', lineHeight: 1.05 }}>You’re booked, {b.f.name.trim().split(' ')[0]}.</h2>
       <div style={{ width: '100%', ...grid(200, 10), textAlign: 'left', marginTop: 8 }}>
         {sumRows.map((r) => (
           <div key={r.k} style={{ padding: 16, ...col(4), borderRadius: 20, background: BG }}>

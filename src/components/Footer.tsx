@@ -13,7 +13,7 @@ export default function Footer() {
       <div style={{ borderBottom: '1px solid rgba(255,255,255,.12)' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: 'clamp(48px,6vw,80px) 24px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 28 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 620 }}>
-            <span style={{ fontSize: 'clamp(32px,4.4vw,56px)', fontWeight: 700, letterSpacing: '-0.045em', lineHeight: 1.02 }}>Ready for your <span style={{ color: HI }}>next visit?</span></span>
+            <span style={{ fontSize: 'clamp(27.2px,3.7vw,47.6px)', fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em', lineHeight: 1.02 }}>Ready for your <span style={{ color: HI }}>next visit?</span></span>
             <span style={{ fontSize: 16, opacity: 0.75 }}>New patients welcome. Most PPO plans accepted.</span>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
@@ -24,7 +24,7 @@ export default function Footer() {
       </div>
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '56px 24px 40px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,190px),1fr))', gap: 40 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Logo full /></div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Logo /></div>
           <span style={{ fontSize: 14, lineHeight: 1.6, opacity: 0.75 }}>General and specialty dentistry in downtown San Francisco since 2009.</span>
         </div>
         <div style={colStyle}>
@@ -52,7 +52,7 @@ export default function Footer() {
       </div>
       <div style={{ borderTop: '1px solid rgba(255,255,255,.12)' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: '22px 24px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12, fontSize: 13, opacity: 0.75 }}>
-          <span>©{new Date().getFullYear()} Northgate Dental Specialists. All rights reserved.</span>
+          <span>©{new Date().getFullYear()} New Brighter Smiles. All rights reserved.</span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
             {['Privacy Policy', 'Terms of Use', 'HIPAA Notice', 'Accessibility'].map((t) => <a key={t} href="#" style={w}>{t}</a>)}
           </div>

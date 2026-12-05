@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { CLINIC, IC, IMG, NAV_REST, SPECS } from '../data';
-import { ArrowBtn, BG, HI, INK, Icon, P, SUB, TINT, ACC, iconBox } from '../ui';
+import { ArrowBtn, BG, HI, INK, Icon, P, SUB, TINT, ACC, iconBox, useWidth } from '../ui';
 
-export function Logo({ full }: { full?: boolean }) {
+export function Logo({ small }: { small?: boolean }) {
   return (
     <>
-      <span style={iconBox(38, 999, HI, INK)}><Icon d={IC.tooth} size={20} sw={1.9} /></span>
-      <span style={{ fontWeight: 700, fontSize: 19, letterSpacing: '-0.03em' }}>
-        {full ? 'Northgate Dental' : <>Northgate<span style={{ color: ACC }}>.</span></>}
+      <span style={iconBox(small ? 34 : 38, 999, HI, INK)}><Icon d={IC.tooth} size={small ? 18 : 20} sw={1.9} /></span>
+      <span style={{ fontWeight: 700, fontSize: small ? 16 : 19, fontFamily: 'var(--display)', letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>
+        New Brighter Smiles<span style={{ color: ACC }}>.</span>
       </span>
     </>
   );
@@ -34,6 +34,9 @@ export default function Header({ page, mobile }: { page: string; mobile: boolean
   const [mega, setMega] = useState(false);
   const [menu, setMenu] = useState(false);
   const [mSpec, setMSpec] = useState(false);
+  const w = useWidth();
+  const small = w < 520;
+  const tiny = w < 420;
 
   useEffect(() => { setMega(false); setMenu(false); }, [page]);
   useEffect(() => {
@@ -49,8 +52,8 @@ export default function Header({ page, mobile }: { page: string; mobile: boolean
     <header style={{ position: 'sticky', top: 0, zIndex: 60, padding: '12px 16px' }}>
       <div onMouseLeave={() => setMega(false)} style={{ position: 'relative', maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ background: 'rgba(255,255,255,.86)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', border: '1px solid rgba(0,0,0,.06)', borderRadius: 999, boxShadow: '0 8px 32px rgba(0,0,0,.06)' }}>
-          <div style={{ height: 64, padding: '0 10px 0 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-            <a href="#/" style={{ display: 'flex', alignItems: 'center', gap: 10 }} aria-label="Northgate Dental home"><Logo /></a>
+          <div style={{ height: 64, padding: small ? '0 8px 0 12px' : '0 10px 0 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: small ? 8 : 16 }}>
+            <a href="#/" style={{ display: 'flex', alignItems: 'center', gap: small ? 8 : 10, minWidth: 0 }} aria-label="New Brighter Smiles home"><Logo small={small} /></a>
             {!mobile && (
               <nav aria-label="Main" style={{ display: 'flex', alignItems: 'center', gap: 2, fontSize: 14, fontWeight: 500 }}>
                 <a href="#/" style={{ ...navLink, ...act(page === 'home') }}>Home</a>
@@ -65,7 +68,7 @@ export default function Header({ page, mobile }: { page: string; mobile: boolean
               </nav>
             )}
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <ArrowBtn href="#/book" h={46}>Book a visit</ArrowBtn>
+              {!tiny && <ArrowBtn href="#/book" h={46}>{small ? 'Book' : 'Book a visit'}</ArrowBtn>}
               {mobile && (
                 <button type="button" onClick={() => setMenu((m) => !m)} aria-label="Menu" aria-expanded={menu}
                   style={{ width: 46, height: 46, borderRadius: 999, border: '1px solid rgba(0,0,0,.1)', background: '#fff', color: INK, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -120,6 +123,7 @@ export default function Header({ page, mobile }: { page: string; mobile: boolean
           {NAV_REST.map(([id, label]) => (
             <a key={id} href={'#/' + id} style={{ padding: '14px 16px', borderRadius: 18 }}>{label}</a>
           ))}
+          <a href="#/book" style={{ margin: '8px 8px 4px', display: 'flex', justifyContent: 'center', alignItems: 'center', height: 52, borderRadius: 999, background: INK, color: '#fff', fontSize: 16 }}>Book a visit</a>
         </nav>
       )}
     </header>

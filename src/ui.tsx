@@ -79,7 +79,7 @@ export const P = {
 /* ---------- photo (replaces the prototype's <image-slot>) ---------- */
 function Credit({ text }: { text: string }) {
   const m = /^Photo by (.+) on Unsplash$/.exec(text);
-  const utm = '?utm_source=northgate_dental&utm_medium=referral';
+  const utm = '?utm_source=new_brighter_smiles&utm_medium=referral';
   return (
     <span className="photo-credit">
       {m ? (
@@ -128,11 +128,11 @@ export function Split({ a, b, light }: { a: string; b?: string; light?: boolean 
   return <>{a}{b && <> <span style={{ color: light ? HI : ACC }}>{b}</span></>}</>;
 }
 
-export const h1Style = (size = 'clamp(40px,6vw,80px)'): CSSProperties => ({
-  margin: 0, fontSize: size, lineHeight: 1, letterSpacing: '-0.045em', fontWeight: 700, textWrap: 'balance' as never,
+export const h1Style = (size = 'clamp(34px,5.1vw,68px)'): CSSProperties => ({
+  margin: 0, fontSize: size, lineHeight: 1.08, fontFamily: 'var(--display)', letterSpacing: '-0.01em', fontWeight: 700, textWrap: 'balance' as never,
 });
-export const h2Style = (size = 'clamp(30px,3.8vw,48px)'): CSSProperties => ({
-  margin: 0, fontSize: size, lineHeight: 1.06, letterSpacing: '-0.04em', fontWeight: 700, textWrap: 'balance' as never,
+export const h2Style = (size = 'clamp(25.5px,3.2vw,40.8px)'): CSSProperties => ({
+  margin: 0, fontSize: size, lineHeight: 1.1, fontFamily: 'var(--display)', letterSpacing: '-0.01em', fontWeight: 700, textWrap: 'balance' as never,
 });
 export const lead: CSSProperties = { margin: 0, fontSize: 18, lineHeight: 1.65, color: SUB, textWrap: 'pretty' as never };
 
@@ -179,7 +179,7 @@ export function CheckDot({ bg = INK, fg = HI }: { bg?: string; fg?: string }) {
 export function Stat({ value, label, hi }: { value: string; label: string; hi?: boolean }) {
   return (
     <div style={{ padding: 28, borderRadius: 28, background: hi ? HI : '#fff', color: INK }}>
-      <div style={{ fontSize: 52, fontWeight: 700, letterSpacing: '-0.05em' }}>{value}</div>
+      <div style={{ fontSize: 44, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em' }}>{value}</div>
       <div style={{ fontSize: 14, color: hi ? INK : SUB }}>{label}</div>
     </div>
   );

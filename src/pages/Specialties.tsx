@@ -11,7 +11,7 @@ export function SpecCard({ s, detailed }: { s: Spec; detailed?: boolean }) {
         <span style={{ position: 'absolute', left: 16, bottom: -22, ...iconBox(52, 16, HI, INK), boxShadow: '0 8px 20px rgba(0,0,0,.12)' }}><Icon d={s.icon} size={24} /></span>
       </div>
       <div style={{ padding: '36px 22px 24px', ...col(8), flex: 1 }}>
-        <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.025em' }}>{s.name}</span>
+        <span style={{ fontSize: 17, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em' }}>{s.name}</span>
         <span style={{ fontSize: 14, lineHeight: 1.55, color: SUB }}>{s.short}</span>
         {detailed && <span style={{ marginTop: 'auto', paddingTop: 12, fontSize: 14, fontWeight: 600, color: ACC }}>View details →</span>}
       </div>
@@ -26,16 +26,16 @@ export default function Specialties() {
         <div style={{ ...grid(440, 32), alignItems: 'end' }}>
           <div style={{ ...col(18), minWidth: 0 }}>
             <Crumbs items={[['Home', '#/'], ['Specialties']]} />
-            <h1 style={h1Style('clamp(40px,6vw,76px)')}><Split a="Twelve specialties," b="one treatment plan." /></h1>
+            <h1 style={h1Style('clamp(34px,5.1vw,64.6px)')}><Split a="Twelve specialties," b="one treatment plan." /></h1>
           </div>
-          <p style={{ ...lead, lineHeight: 1.6 }}>Every specialist at Northgate works from the same records and imaging. Choose a specialty to see what it treats, what’s included, how a visit works and which dentists provide it.</p>
+          <p style={{ ...lead, lineHeight: 1.6 }}>Every specialist at New Brighter Smiles works from the same records and imaging. Choose a specialty to see what it treats, what’s included, how a visit works and which dentists provide it.</p>
         </div>
         <div style={grid(300, 16, true)}>
           {SPECS.map((s) => <SpecCard key={s.id} s={s} detailed />)}
         </div>
         <div style={{ background: INK, color: '#fff', borderRadius: 36, padding: 'clamp(28px,5vw,48px)', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 20 }}>
           <div style={{ ...col(8), maxWidth: 620 }}>
-            <span style={{ fontSize: 'clamp(24px,3vw,34px)', fontWeight: 700, letterSpacing: '-0.03em' }}>Not sure which specialty you need?</span>
+            <span style={{ fontSize: 'clamp(20.4px,2.5vw,28.9px)', fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em' }}>Not sure which specialty you need?</span>
             <span style={{ fontSize: 16, opacity: 0.8 }}>Book a general exam. Your dentist will refer you within the building if you need a specialist.</span>
           </div>
           <Btn href="#/book/spec/general" kind="hi" h={54}>Book a general exam</Btn>
@@ -66,7 +66,7 @@ export function SpecialtyDetail({ sp }: { sp: Spec }) {
           <div style={{ ...col(20), minWidth: 0 }}>
             <Crumbs items={[['Home', '#/'], ['Specialties', '#/specialties'], [sp.name]]} />
             <span style={iconBox(68, 22, HI, INK)}><Icon d={sp.icon} size={32} sw={1.6} /></span>
-            <h1 style={h1Style('clamp(38px,5.6vw,72px)')}>{sp.name}</h1>
+            <h1 style={h1Style('clamp(32.3px,4.8vw,61.2px)')}>{sp.name}</h1>
             <p style={{ ...lead, fontSize: 19, lineHeight: 1.6 }}>{sp.over}</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
               <Btn href={book} style={{ padding: '0 28px' }}>Book {sp.name}</Btn>
@@ -87,7 +87,7 @@ export function SpecialtyDetail({ sp }: { sp: Spec }) {
           <div style={{ flex: '999 1 560px', minWidth: 0, ...col(28) }}>
             <div style={grid(280, 14)}>
               <div style={{ background: '#fff', borderRadius: 30, padding: 28, ...col(14) }}>
-                <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.02em' }}>Signs you may need it</span>
+                <span style={{ fontSize: 17, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em' }}>Signs you may need it</span>
                 {sp.signs.map((x) => (
                   <div key={x} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.5 }}>
                     <span style={{ width: 8, height: 8, marginTop: 8, flex: 'none', borderRadius: 999, background: ACC }} />{x}
@@ -95,7 +95,7 @@ export function SpecialtyDetail({ sp }: { sp: Spec }) {
                 ))}
               </div>
               <div style={{ background: '#fff', borderRadius: 30, padding: 28, ...col(14) }}>
-                <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.02em' }}>What’s included</span>
+                <span style={{ fontSize: 17, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em' }}>What’s included</span>
                 {sp.inc.map((x) => (
                   <div key={x} style={{ display: 'flex', gap: 12, alignItems: 'center', fontSize: 15 }}><CheckDot />{x}</div>
                 ))}
@@ -103,7 +103,7 @@ export function SpecialtyDetail({ sp }: { sp: Spec }) {
             </div>
 
             <div style={col(16)}>
-              <span style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.03em' }}>How your treatment works</span>
+              <span style={{ fontSize: 20, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em' }}>How your treatment works</span>
               <div style={grid(190, 12)}>
                 {PROCESS.map((p) => (
                   <div key={p.n} style={{ padding: 22, borderRadius: 24, border: '1px solid rgba(0,0,0,.1)', ...col(10) }}>
@@ -116,7 +116,7 @@ export function SpecialtyDetail({ sp }: { sp: Spec }) {
             </div>
 
             <div style={col(10)}>
-              <span style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.03em', marginBottom: 6 }}>Common questions</span>
+              <span style={{ fontSize: 20, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em', marginBottom: 6 }}>Common questions</span>
               {FAQS.map(([q, a], i) => {
                 const open = faq === i;
                 return (
