@@ -4,7 +4,7 @@ React 18 + TypeScript + Vite site, built from the Claude Design handoff "Northga
 
 Typography: headings in Playfair Display (`--display`), body text in Source Sans 3 (`--body`, the current Google Fonts name for Source Sans Pro). Both are set in `src/styles.css` and loaded in `index.html`.
 
-All headings (h1, h2 and `.heading` titles) share one style taken from the newbrightersmiles.com tagline ("HeadingAlpha"): Playfair Display, weight 400, line-height 1.25, normal letter-spacing, with h1 at 62px on desktop. It is controlled by the `--h-*` variables at the top of `src/styles.css`.
+All headings (h1, h2 and `.heading` titles) share one style taken from the newbrightersmiles.com tagline ("HeadingAlpha"): Playfair Display, weight 600 (semi-bold), line-height 1.25, normal letter-spacing, with h1 at 62px on desktop. It is controlled by the `--h-*` variables at the top of `src/styles.css`.
 
 ```bash
 npm install

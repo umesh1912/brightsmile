@@ -176,7 +176,6 @@ export const GALLERY = [
 export const NAV_REST = [['about', 'About'], ['team', 'Team'], ['facilities', 'Facilities'], ['contact', 'Contact']];
 
 export const IMG = {
-  hero: { src: U('1777331903190-341a3dd0441b', 1600), credit: 'Photo by Harold Hisona on Unsplash' },
   why1: { src: U('1606811971618-4486d14f3f99', 900), credit: 'Photo by Caroline LM on Unsplash' },
   why2: { src: U('1489278353717-f64c6ee8a4d2', 900), credit: 'Photo by Lesly Juarez on Unsplash' },
   mega: { src: U('1598256989800-fe5f95da9787', 700), credit: 'Photo by Atikah Akhtar on Unsplash' },

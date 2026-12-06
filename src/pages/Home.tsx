@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { DOCS, GALLERY, IMG, SPECS, TESTI, WHYS } from '../data';
+import { useEffect, useRef, useState } from 'react';
+import { DOCS, GALLERY, IMG, SPECS, TESTI, WHYS, specById } from '../data';
 import { nextAvail } from '../booking';
 import { ACC, ArrowBtn, Btn, HI, INK, Icon, P, Photo, SUB, Split, TINT, Eyebrow, col, grid, h1Style, h2Style, iconBox, wrap } from '../ui';
 import { SpecCard } from './Specialties';
@@ -10,15 +10,6 @@ export default function Home({ showFloat = true }: { showFloat?: boolean }) {
   return (
     <>
       <Hero showFloat={showFloat} />
-      <section style={{ padding: '0 24px' }}>
-        <div style={{ ...wrap, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px 32px', padding: '22px 28px', borderRadius: 32, background: '#fff' }}>
-          <span style={{ fontSize: 13, color: SUB }}>In-network with</span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 36px', fontSize: 20, fontWeight: 700, letterSpacing: '-0.03em', opacity: 0.8 }}>
-            {['Delta Dental', 'Cigna', 'MetLife', 'Aetna', 'CareCredit'].map((n) => <span key={n}>{n}</span>)}
-          </div>
-        </div>
-      </section>
-
       <section style={{ padding: `${SECTION_Y} 24px` }}>
         <div style={{ ...wrap, ...col(40) }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24 }}>
@@ -106,6 +97,9 @@ export default function Home({ showFloat = true }: { showFloat?: boolean }) {
   );
 }
 
+const FEATURED = ['cosmetic', 'invisalign', 'implants', 'whitening', 'ortho', 'pedo'].map((id) => specById(id)!);
+const SLIDE_MS = 5500;
+
 function Hero({ showFloat }: { showFloat: boolean }) {
   const check = (t: string) => (
     <span key={t} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -113,8 +107,8 @@ function Hero({ showFloat }: { showFloat: boolean }) {
     </span>
   );
   return (
-    <section data-screen-label="Home hero" style={{ padding: 'clamp(16px,4vw,40px) 24px clamp(48px,6vw,80px)' }}>
-      <div style={{ ...wrap, ...grid(480, 'clamp(32px,4vw,56px)'), alignItems: 'center' }}>
+    <section data-screen-label="Home hero" style={{ padding: 'clamp(16px,4vw,40px) 24px clamp(56px,7vw,96px)' }}>
+      <div className="hero-grid" style={wrap}>
         <div style={{ ...col(26), minWidth: 0 }}>
           <span style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 14px 6px 6px', borderRadius: 999, background: '#fff', fontSize: 13, fontWeight: 500 }}>
             <span style={{ padding: '3px 10px', borderRadius: 999, background: HI, color: INK, fontWeight: 600 }}>New</span>Accepting new patients
@@ -133,20 +127,91 @@ function Hero({ showFloat }: { showFloat: boolean }) {
             {['Board-certified specialists', 'Same-day emergencies', 'Most PPO plans'].map(check)}
           </div>
         </div>
-        <div style={{ position: 'relative', height: 'clamp(400px,48vw,620px)', minWidth: 0 }}>
-          <div style={{ position: 'absolute', inset: 0 }}><Photo {...IMG.hero} radius={40} alt="Patient in a New Brighter Smiles treatment room" /></div>
+        <div className="hero-media">
+          <SpecialtyCarousel />
           {showFloat && (
-            <div style={{ position: 'absolute', right: 20, bottom: 20, ...col(10), padding: '16px 18px', borderRadius: 22, background: INK, color: '#fff', boxShadow: '0 16px 40px rgba(0,0,0,.24)', minWidth: 230 }}>
+            <div className="next-card">
               <span style={{ fontSize: 12, opacity: 0.75, display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ width: 7, height: 7, borderRadius: 999, background: HI }} />Next available
               </span>
-              <span style={{ fontSize: 18, fontWeight: 700 }}>{nextAvail('any')}</span>
-              <a href="#/book" style={{ display: 'inline-flex', justifyContent: 'center', height: 38, alignItems: 'center', borderRadius: 999, background: HI, color: INK, fontSize: 13, fontWeight: 600 }}>Reserve a slot</a>
+              <span className="heading" style={{ fontSize: 20, lineHeight: 1.2 }}>{nextAvail('any')}</span>
+              <a href="#/book" style={{ display: 'inline-flex', justifyContent: 'center', height: 40, alignItems: 'center', borderRadius: 999, background: HI, color: INK, fontSize: 14, fontWeight: 600 }}>Reserve a slot</a>
             </div>
           )}
         </div>
       </div>
     </section>
+  );
+}
+
+function SpecialtyCarousel() {
+  const track = useRef<HTMLDivElement>(null);
+  const [cur, setCur] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const n = FEATURED.length;
+  const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const go = (i: number) => {
+    const el = track.current;
+    if (!el) return;
+    const k = (i + n) % n;
+    el.scrollTo({ left: k * el.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+    setCur(k);
+  };
+  const onScroll = () => {
+    const el = track.current;
+    if (el) setCur(Math.round(el.scrollLeft / el.clientWidth));
+  };
+  useEffect(() => {
+    if (paused || reduce) return;
+    const t = setTimeout(() => go(cur + 1), SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [cur, paused]);
+
+  const s = FEATURED[cur];
+  const round = { width: 46, height: 46, borderRadius: 999, border: '1px solid rgba(255,255,255,.35)', background: 'rgba(255,255,255,.14)', backdropFilter: 'blur(8px)', color: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' } as const;
+
+  return (
+    <div className="hero-car" role="region" aria-roledescription="carousel" aria-label="Our specialties"
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
+      onKeyDown={(e) => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); }}>
+      <div ref={track} className="hero-track" onScroll={onScroll}>
+        {FEATURED.map((f, i) => (
+          <a key={f.id} href={f.href} className="hero-slide ph" aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${f.name}`} tabIndex={i === cur ? 0 : -1}>
+            <img src={f.imgL} alt="" loading={i ? 'lazy' : 'eager'} />
+            <span className="hero-shade" />
+            <span className="hero-cap">
+              <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <span style={iconBox(48, 15, HI, INK)}><Icon d={f.icon} size={24} /></span>
+                <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: '.04em', opacity: 0.85 }}>{f.len}</span>
+              </span>
+              <span className="heading" style={{ fontSize: 'clamp(28px,3vw,40px)', lineHeight: 1.1, color: '#fff' }}>{f.name}</span>
+              <span style={{ fontSize: 16, lineHeight: 1.5, maxWidth: 400, opacity: 0.92 }}>{f.short}</span>
+              <span style={{ alignSelf: 'flex-start', marginTop: 4, display: 'inline-flex', alignItems: 'center', gap: 8, height: 40, padding: '0 16px', borderRadius: 999, background: '#fff', color: INK, fontSize: 14, fontWeight: 600 }}>
+                Explore treatment <Icon d={P.arrowUpRight} size={14} sw={2.2} />
+              </span>
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div className="hero-segs" role="tablist" aria-label="Choose a specialty">
+        {FEATURED.map((f, i) => (
+          <button key={f.id} type="button" role="tab" aria-selected={i === cur} aria-label={f.name} onClick={() => go(i)} className="hero-seg">
+            <span className={i === cur ? 'fill run' : 'fill'} key={i === cur ? 'run' + cur : 'idle'}
+              style={{ width: i < cur ? '100%' : i === cur ? undefined : '0%', animationPlayState: paused ? 'paused' : 'running', animationDuration: SLIDE_MS + 'ms' }} />
+          </button>
+        ))}
+      </div>
+      <span className="hero-count" aria-live="polite"><b>{String(cur + 1).padStart(2, '0')}</b> / {String(n).padStart(2, '0')}<span className="nm"> · {s.name}</span></span>
+
+      <div className="hero-nav">
+        <button type="button" aria-label="Previous specialty" onClick={() => go(cur - 1)} style={round}><Icon d={P.arrowLeft} size={18} sw={2} /></button>
+        <button type="button" aria-label="Next specialty" onClick={() => go(cur + 1)} style={{ ...round, background: HI, color: INK, border: 'none' }}><Icon d={P.arrowRight} size={18} sw={2} /></button>
+      </div>
+      <span className="photo-credit hero-credit">{s.credit}</span>
+    </div>
   );
 }
 
