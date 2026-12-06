@@ -128,11 +128,9 @@ export function Split({ a, b, light }: { a: string; b?: string; light?: boolean 
   return <>{a}{b && <> <span style={{ color: light ? HI : ACC }}>{b}</span></>}</>;
 }
 
-export const h1Style = (size = 'clamp(34px,5.1vw,68px)'): CSSProperties => ({
-  margin: 0, fontSize: size, lineHeight: 1.08, fontFamily: 'var(--display)', letterSpacing: '-0.01em', fontWeight: 700, textWrap: 'balance' as never,
-});
+export const h1Style = (): CSSProperties => ({ margin: 0 });
 export const h2Style = (size = 'clamp(25.5px,3.2vw,40.8px)'): CSSProperties => ({
-  margin: 0, fontSize: size, lineHeight: 1.1, fontFamily: 'var(--display)', letterSpacing: '-0.01em', fontWeight: 700, textWrap: 'balance' as never,
+  margin: 0, fontSize: size, textWrap: 'balance' as never,
 });
 export const lead: CSSProperties = { margin: 0, fontSize: 18, lineHeight: 1.65, color: SUB, textWrap: 'pretty' as never };
 
@@ -179,7 +177,7 @@ export function CheckDot({ bg = INK, fg = HI }: { bg?: string; fg?: string }) {
 export function Stat({ value, label, hi }: { value: string; label: string; hi?: boolean }) {
   return (
     <div style={{ padding: 28, borderRadius: 28, background: hi ? HI : '#fff', color: INK }}>
-      <div style={{ fontSize: 44, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em' }}>{value}</div>
+      <div className="heading" style={{ fontSize: 44 }}>{value}</div>
       <div style={{ fontSize: 14, color: hi ? INK : SUB }}>{label}</div>
     </div>
   );

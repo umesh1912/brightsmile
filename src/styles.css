@@ -7,6 +7,14 @@
   --sub: #4e5f60;
   --display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --body: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
+
+  /* Heading style ("HeadingAlpha", matched to the newbrightersmiles.com tagline).
+     Change these to retune every heading on the site at once. */
+  --h-font: var(--display);
+  --h-weight: 400;
+  --h-line: 1.25;
+  --h-track: normal;
+  --h-alpha-size: clamp(36px, 4.8vw, 62px); /* h1: 62px on desktop */
 }
 
 html { scroll-behavior: smooth; }
@@ -82,4 +90,15 @@ select.field { padding: 0 14px; }
 img.img-failed { visibility: hidden; }
 .img-failed-wrap .photo-credit { display: none; }
 
-h1, h2, h3 { font-family: var(--display); }
+/* Every heading and heading-like title shares one style; each keeps its own size. */
+h1, h2, h3, .heading {
+  font-family: var(--h-font);
+  font-weight: var(--h-weight);
+  line-height: var(--h-line);
+  letter-spacing: var(--h-track);
+  text-transform: none;
+  font-style: normal;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+h1 { margin: 0; font-size: var(--h-alpha-size); text-wrap: balance; }

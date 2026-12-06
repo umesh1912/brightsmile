@@ -62,7 +62,7 @@ export function About() {
             {TIMELINE.map((t) => (
               <div key={t.y} style={{ ...col(10), padding: '20px 18px 20px 0', borderTop: '2px solid rgba(255,255,255,.18)' }}>
                 <span style={{ width: 12, height: 12, borderRadius: 999, background: HI, marginTop: -27 }} />
-                <span style={{ fontSize: 27, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em', color: HI }}>{t.y}</span>
+                <span className="heading" style={{ fontSize: 27, color: HI }}>{t.y}</span>
                 <span style={{ fontSize: 15, lineHeight: 1.55, opacity: 0.85 }}>{t.d}</span>
               </div>
             ))}
@@ -79,7 +79,7 @@ export function About() {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 20, padding: 'clamp(28px,4vw,40px)', borderRadius: 36, background: TINT }}>
-          <span style={{ fontSize: 'clamp(20.4px,2.5vw,28.9px)', fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em' }}>Meet the people behind the care.</span>
+          <span className="heading" style={{ fontSize: 'clamp(20.4px,2.5vw,28.9px)' }}>Meet the people behind the care.</span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <Btn href="#/team" h={52} style={{ padding: '0 24px' }}>Our team</Btn>
             <Btn href="#/facilities" kind="outline" h={52}>Facilities</Btn>
@@ -108,7 +108,7 @@ export function Facilities() {
               <div style={{ flex: '1.2 1 360px', minHeight: 340, minWidth: 0 }}><Photo src={f.img} credit={f.credit} radius={30} alt={f.name} /></div>
               <div style={{ flex: '1 1 340px', minWidth: 0, padding: 'clamp(12px,3vw,32px)', ...col(16), justifyContent: 'center' }}>
                 <span style={{ fontSize: 14, fontWeight: 700, color: ACC }}>{f.num}</span>
-                <h2 style={{ margin: 0, fontSize: 'clamp(22.1px,2.5vw,32.3px)', fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em', lineHeight: 1.08 }}>{f.name}</h2>
+                <h2 className="heading" style={{ margin: 0, fontSize: 'clamp(22.1px,2.5vw,32.3px)' }}>{f.name}</h2>
                 <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: SUB }}>{f.desc}</p>
                 <div style={col(10)}>
                   {f.feats.map((x) => (

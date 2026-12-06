@@ -13,7 +13,7 @@ export default function Footer() {
       <div style={{ borderBottom: '1px solid rgba(255,255,255,.12)' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: 'clamp(48px,6vw,80px) 24px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 28 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 620 }}>
-            <span style={{ fontSize: 'clamp(27.2px,3.7vw,47.6px)', fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em', lineHeight: 1.02 }}>Ready for your <span style={{ color: HI }}>next visit?</span></span>
+            <span className="heading" style={{ fontSize: 'clamp(27.2px,3.7vw,47.6px)' }}>Ready for your <span style={{ color: HI }}>next visit?</span></span>
             <span style={{ fontSize: 16, opacity: 0.75 }}>New patients welcome. Most PPO plans accepted.</span>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DOCS, GALLERY, IMG, SPECS, TESTI, WHYS } from '../data';
 import { nextAvail } from '../booking';
-import { ACC, ArrowBtn, Btn, HI, INK, Icon, P, Photo, SUB, Split, TINT, Eyebrow, col, grid, h2Style, iconBox, wrap } from '../ui';
+import { ACC, ArrowBtn, Btn, HI, INK, Icon, P, Photo, SUB, Split, TINT, Eyebrow, col, grid, h1Style, h2Style, iconBox, wrap } from '../ui';
 import { SpecCard } from './Specialties';
 
 const SECTION_Y = 'clamp(64px,9vw,120px)';
@@ -60,7 +60,7 @@ export default function Home({ showFloat = true }: { showFloat?: boolean }) {
         <div style={{ maxWidth: 1312, margin: '0 auto', background: INK, color: '#fff', borderRadius: 44, padding: 'clamp(36px,6vw,72px) clamp(24px,5vw,64px)', ...grid(200, 28) }}>
           {[['17', 'Years serving the Bay Area'], ['12', 'Specialties in one building'], ['14', 'Private treatment rooms'], ['4.9', 'Average from 1,240 reviews']].map(([v, l]) => (
             <div key={l}>
-              <div style={{ fontSize: 'clamp(37.4px,4.2vw,54.4px)', fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em', color: HI }}>{v}</div>
+              <div className="heading" style={{ fontSize: 'clamp(37.4px,4.2vw,54.4px)', color: HI }}>{v}</div>
               <div style={{ fontSize: 15, opacity: 0.8 }}>{l}</div>
             </div>
           ))}
@@ -78,7 +78,7 @@ export default function Home({ showFloat = true }: { showFloat?: boolean }) {
               <a key={d.id} href={d.href} style={{ ...col(14), minWidth: 0 }}>
                 <div style={{ height: 340 }}><Photo src={d.img} credit={d.credit} radius={32} alt={d.name} /></div>
                 <div style={{ ...col(3), padding: '0 6px' }}>
-                  <span style={{ fontSize: 16, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em' }}>{d.name}</span>
+                  <span className="heading" style={{ fontSize: 16 }}>{d.name}</span>
                   <span style={{ fontSize: 14, color: ACC, fontWeight: 500 }}>{d.role}</span>
                 </div>
               </a>
@@ -119,7 +119,7 @@ function Hero({ showFloat }: { showFloat: boolean }) {
           <span style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 14px 6px 6px', borderRadius: 999, background: '#fff', fontSize: 13, fontWeight: 500 }}>
             <span style={{ padding: '3px 10px', borderRadius: 999, background: HI, color: INK, fontWeight: 600 }}>New</span>Accepting new patients
           </span>
-          <h1 style={{ margin: 0, fontSize: 'clamp(35.7px,5.3vw,71.4px)', lineHeight: 1.06, fontFamily: 'var(--display)', letterSpacing: '-0.01em', fontWeight: 700, textWrap: 'balance' as never }}>
+          <h1 style={h1Style()}>
             <Split a="Specialist dental care," b="all under one roof." />
           </h1>
           <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: SUB, maxWidth: 520, textWrap: 'pretty' as never }}>

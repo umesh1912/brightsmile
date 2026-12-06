@@ -30,7 +30,7 @@ export default function Team() {
           <div style={{ height: 'clamp(260px,30vw,380px)', minWidth: 0 }}><Photo {...IMG.teamSupport} radius={30} alt="Support team" /></div>
           <div style={{ ...col(16), minWidth: 0, padding: 'clamp(4px,2vw,16px)' }}>
             <Eyebrow dark>Behind every visit</Eyebrow>
-            <h2 style={{ margin: 0, fontSize: 'clamp(22.1px,2.7vw,34px)', fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em', lineHeight: 1.08 }}>Hygienists, assistants and care coordinators.</h2>
+            <h2 className="heading" style={{ margin: 0, fontSize: 'clamp(22.1px,2.7vw,34px)' }}>Hygienists, assistants and care coordinators.</h2>
             <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, opacity: 0.85 }}>Our clinical support team handles cleanings, imaging and sterilization. Care coordinators check your insurance, schedule specialist visits and walk you through costs before treatment starts.</p>
           </div>
         </div>
@@ -53,7 +53,7 @@ function DoctorRow({ d }: { d: Doc }) {
       </a>
       <div style={{ flex: '1.4 1 380px', minWidth: 0, padding: 'clamp(12px,3vw,32px)', ...col(18), justifyContent: 'center' }}>
         <Eyebrow>{d.role}</Eyebrow>
-        <h2 style={{ margin: 0, fontSize: 'clamp(23.8px,2.9vw,35.7px)', fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em', lineHeight: 1.05 }}>{d.name}</h2>
+        <h2 className="heading" style={{ margin: 0, fontSize: 'clamp(23.8px,2.9vw,35.7px)' }}>{d.name}</h2>
         <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: SUB }}>{d.bio}</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(130px,1fr))', gap: 10 }}>
           {fact('Experience', d.years + ' years')}{fact('Languages', d.lang)}{fact('In clinic', d.days)}
@@ -87,7 +87,7 @@ export function DoctorProfile({ dr }: { dr: Doc }) {
           <div style={{ height: 'clamp(420px,52vw,600px)', minWidth: 0 }}><Photo src={dr.img} credit={dr.credit} radius={40} alt={dr.name} /></div>
           <div style={{ ...col(24), minWidth: 0 }}>
             <Eyebrow>{dr.role}</Eyebrow>
-            <h1 style={h1Style('clamp(30.6px,4.2vw,54.4px)')}>{dr.name}</h1>
+            <h1 style={h1Style()}>{dr.name}</h1>
             <p style={lead}>{dr.bio}</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(140px,1fr))', gap: 10 }}>
               {fact('Experience', dr.years + ' years')}{fact('Languages', dr.lang)}{fact('In clinic', dr.days)}

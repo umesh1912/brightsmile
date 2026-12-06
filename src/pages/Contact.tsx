@@ -9,11 +9,11 @@ export function Reviews() {
       <div style={{ ...wrap, ...col(48) }}>
         <div style={{ ...col(18), maxWidth: 780 }}>
           <Crumbs items={[['Home', '#/'], ['Reviews']]} />
-          <h1 style={h1Style('clamp(34px,5.1vw,64.6px)')}><Split a="What our patients" b="say." /></h1>
+          <h1 style={h1Style()}><Split a="What our patients" b="say." /></h1>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' }}>
           <div style={{ flex: '1 1 300px', background: HI, color: INK, borderRadius: 32, padding: 32, ...col(18), position: 'sticky', top: 104 }}>
-            <div style={{ fontSize: 61, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em', lineHeight: 1 }}>4.9</div>
+            <div className="heading" style={{ fontSize: 61 }}>4.9</div>
             <div style={{ fontSize: 15, fontWeight: 500 }}>★★★★★ · 1,240 Google reviews</div>
             <div style={col(8)}>
               {RATING_BARS.map(([s, w]) => (
@@ -76,7 +76,7 @@ export function Contact() {
       <div style={{ ...wrap, ...col(48) }}>
         <div style={{ ...col(18), maxWidth: 780 }}>
           <Crumbs items={[['Home', '#/'], ['Contact']]} />
-          <h1 style={h1Style('clamp(34px,5.1vw,64.6px)')}><Split a="Visit us in" b="Union Square." /></h1>
+          <h1 style={h1Style()}><Split a="Visit us in" b="Union Square." /></h1>
         </div>
         <div style={grid(440, 16)}>
           <div style={{ ...col(16), minWidth: 0 }}>
@@ -113,7 +113,7 @@ export function Contact() {
             {!sent ? (
               <>
                 <div style={col(4)}>
-                  <span style={{ fontSize: 22, fontWeight: 700, fontFamily: 'var(--display)', letterSpacing: '-0.01em' }}>Send us a message</span>
+                  <span className="heading" style={{ fontSize: 22 }}>Send us a message</span>
                   <span style={{ fontSize: 14, color: SUB }}>Our front desk replies within one business day.</span>
                 </div>
                 <div style={grid(200, 16)}>
