@@ -50,7 +50,12 @@ const newRef = () => {
 
 /* ---------- routes ---------- */
 
-app.get('/api/health', (_req, res) => res.json({ ok: true, emailMode: previewMode ? 'preview' : 'smtp' }));
+app.get('/api/health', (_req, res) => res.json({
+  ok: true,
+  emailMode: previewMode ? 'preview' : 'smtp', // 'preview' = emails are NOT being sent (SMTP_HOST missing)
+  clinicEmailSet: !!config.clinicEmail,
+  mailFromSet: !!config.mailFrom,
+}));
 
 /** Booked slots on one date, so the calendar can grey them out. */
 app.get('/api/availability', (req, res) => {

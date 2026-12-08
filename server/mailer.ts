@@ -32,11 +32,20 @@ export async function send(mail: Mail): Promise<boolean> {
     writeFileSync(base + '.html', mail.html);
     writeFileSync(base + '.txt', `To: ${mail.to}\nReply-To: ${mail.replyTo ?? ''}\nSubject: ${subject}\n\n${mail.text}`);
     for (const a of mail.attachments ?? []) writeFileSync(base + '-' + a.filename, a.content);
-    console.log(`[mail:preview] "${subject}" to ${mail.to} -> ${base}.html`);
-    return true;
+    console.log(`[mail:preview] NOT SENT (no SMTP_HOST): "${subject}" to ${mail.to} -> ${base}.html`);
+    // Locally this counts as success so the forms can be tested. In production nothing was delivered,
+    // so report it honestly: the visitor is told the email could not be sent.
+    return !config.production;
   }
   try {
-    await transport.sendMail({ from: config.mailFrom, to: mail.to, replyTo: mail.replyTo, subject, html: mail.html, text: mail.text, attachments: mail.attachments });
+    const info = await transport.sendMail({ from: config.mailFrom || config.smtp.user, to: mail.to, replyTo: mail.replyTo, subject, html: mail.html, text: mail.text, attachments: mail.attachments });
+    if (info.rejected?.length) {
+      console.error(`[mail] server rejected "${subject}" for ${info.rejected.join(', ')}: ${info.response}`);
+      return false;
+    }
+    // "Accepted" means your email provider took the message. If it still doesn't arrive, check spam and
+    // the SMTP_USER mailbox for a bounce ("undeliverable") message.
+    console.log(`[mail] sent "${subject}" to ${mail.to} via ${config.smtp.host} -> ${info.response}`);
     return true;
   } catch (e) {
     console.error(`[mail] failed to send "${subject}" to ${mail.to}:`, (e as Error).message);
@@ -49,7 +58,11 @@ export async function verifyMailer() {
     console.warn('[mail] SMTP_HOST is not set: emails will be saved to data/outbox/ instead of being sent.');
     return;
   }
-  if (!config.mailFrom || !config.clinicEmail) console.warn('[mail] Set MAIL_FROM and CLINIC_EMAIL so emails have a sender and the clinic gets alerts.');
+  if (!config.clinicEmail) console.warn('[mail] CLINIC_EMAIL is not set: the clinic will not receive booking/contact alerts.');
+  if (!config.mailFrom) console.warn(`[mail] MAIL_FROM is not set: sending as ${config.smtp.user}.`);
+  const fromAddr = (/<([^>]+)>/.exec(config.mailFrom)?.[1] ?? config.mailFrom).trim().toLowerCase();
+  if (fromAddr && config.smtp.user && fromAddr !== config.smtp.user.toLowerCase())
+    console.warn(`[mail] MAIL_FROM (${fromAddr}) differs from SMTP_USER (${config.smtp.user}). Many providers (Microsoft 365, Gmail, GoDaddy) reject or rewrite mail from an address the account doesn't own. If emails don't arrive, set MAIL_FROM to "New Brighter Smiles <${config.smtp.user}>".`);
   try {
     await transport.verify();
     console.log(`[mail] SMTP connection to ${config.smtp.host}:${config.smtp.port} OK`);
