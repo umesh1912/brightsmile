@@ -34,7 +34,20 @@ Templates live in `server/emails.ts`: patient booking confirmation, clinic booki
 
 **Data** is stored in `data/store.json` (bookings and messages). Back this file up. It's fine for one practice on one server; move to a database if you ever run several server instances.
 
-**Hosting:** this needs a host that runs Node 18+ (Render, Railway, Fly.io, a VPS, …). Static-only hosting (including GoDaddy's website builder or basic shared hosting) cannot run the API. Point the host at `npm run build` and `npm start`, and set the `.env` values as environment variables there. Keep `data/` on a persistent disk.
+**Hosting:** this needs a host that runs Node 20+. Static-only hosting (including GoDaddy's website builder or basic shared hosting) cannot run the API.
+
+### Deploying on Render
+
+`render.yaml` is a Render Blueprint that sets everything up: build/start commands, health check, a 1 GB persistent disk for `data/`, and the environment variables.
+
+1. On render.com: **New → Blueprint**, connect GitHub and pick this repository.
+2. Fill in the values Render asks for: `CLINIC_EMAIL`, `MAIL_FROM`, `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` (and `SITE_URL` once you have a custom domain; leave it empty to use the `onrender.com` address).
+3. Click **Apply**. Every push to `main` redeploys automatically.
+4. Check `https://<your-service>.onrender.com/api/health` shows `"emailMode":"smtp"`, then make a test booking.
+
+It uses the **Starter** (paid) plan on purpose: Render's free plan blocks outgoing SMTP (ports 25/465/587) and can't attach a disk, so emails would fail and bookings would be wiped on every deploy. Use SMTP port **587** or **465**; port 25 is blocked on all Render plans.
+
+**Custom domain:** in the service's **Settings → Custom Domains**, add `newbrightersmiles.com` and `www.newbrightersmiles.com`, then create the DNS records Render shows you at your domain registrar (e.g. GoDaddy DNS). Render issues the HTTPS certificate automatically. Then set `SITE_URL=https://newbrightersmiles.com`.
 
 ## Structure
 - `src/data.ts` — all content: 10 colour themes, icons, 12 specialties, 4 doctors, facilities, reviews, timeline, image URLs, clinic contact details.

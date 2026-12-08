@@ -1,0 +1,40 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# One web service runs the website and the booking/contact API.
+services:
+  - type: web
+    name: new-brighter-smiles
+    runtime: node
+    # Starter (paid) is required: free services block outgoing email (SMTP) and can't keep a disk.
+    plan: starter
+    region: oregon
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: data
+      mountPath: /var/data   # bookings + messages live here and survive deploys
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /var/data
+      - key: CLINIC_TZ
+        value: America/Los_Angeles
+      # Filled in on Render's dashboard during setup (sync: false = Render asks you for the value).
+      - key: SITE_URL
+        sync: false
+      - key: CLINIC_EMAIL
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false

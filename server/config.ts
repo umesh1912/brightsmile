@@ -20,7 +20,8 @@ const env = (k: string, d = '') => (process.env[k] ?? d).trim();
 export const config = {
   port: Number(env('PORT', '8787')),
   dataDir: resolve(process.cwd(), env('DATA_DIR', 'data')),
-  siteUrl: env('SITE_URL', 'http://localhost:5173').replace(/\/$/, ''),
+  // Render sets RENDER_EXTERNAL_URL automatically; SITE_URL (your own domain) wins when set.
+  siteUrl: (env('SITE_URL') || env('RENDER_EXTERNAL_URL') || 'http://localhost:5173').replace(/\/$/, ''),
   /** Where booking and contact alerts go. */
   clinicEmail: env('CLINIC_EMAIL'),
   /** Sender shown on outgoing mail, e.g. "New Brighter Smiles <hello@newbrightersmiles.com>". Must be allowed by your SMTP provider. */
