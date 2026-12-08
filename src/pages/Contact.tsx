@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CLINIC, RATING_BARS, TESTI } from '../data';
 import { okEmail } from '../booking';
+import { api } from '../api';
 import { ACC, HI, INK, Icon, P, SUB, Split, TINT, Crumbs, col, grid, h1Style, iconBox, pageSection, wrap } from '../ui';
 
 export function Reviews() {
@@ -59,15 +60,23 @@ export function Contact() {
   const [c, setC] = useState(blankContact);
   const [err, setErr] = useState('');
   const [sent, setSent] = useState(false);
+  const [forwarded, setForwarded] = useState(true);
+  const [sending, setSending] = useState(false);
+  const [website, setWebsite] = useState('');
   const set = (k: keyof typeof blankContact) => (e: { target: { value: string } }) => {
     setC((s) => ({ ...s, [k]: e.target.value }));
     setErr('');
   };
-  const send = () => {
+  const send = async () => {
+    if (sending) return;
     if (!c.name.trim()) return setErr('Please enter your name.');
     if (!okEmail(c.email)) return setErr('Please enter a valid email address.');
     if (!c.msg.trim()) return setErr('Please enter a message.');
-    // TODO: POST to the practice's form endpoint once one exists.
+    setSending(true);
+    const r = await api<{ emailSent: boolean }>('contact', { ...c, website });
+    setSending(false);
+    if (!r.ok) return setErr(r.error);
+    setForwarded(r.emailSent);
     setSent(true);
   };
 
@@ -127,17 +136,19 @@ export function Contact() {
                   </select>
                 </label>
                 <label style={label}>Message<textarea className="field" rows={5} value={c.msg} onChange={set('msg')} /></label>
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={(e) => setWebsite(e.target.value)}
+                  style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }} />
                 {err && <span role="alert" style={{ fontSize: 13, color: '#C2410C' }}>{err}</span>}
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
                   <span style={{ fontSize: 12, color: SUB, maxWidth: 300 }}>Please don’t include detailed medical information. For urgent issues, call our emergency line.</span>
-                  <button type="button" onClick={send} className="h-dark" style={{ height: 50, padding: '0 26px', borderRadius: 999, border: 'none', background: INK, color: '#fff', fontSize: 15, fontWeight: 500, cursor: 'pointer' }}>Send Message</button>
+                  <button type="button" onClick={send} disabled={sending} aria-busy={sending} className="h-dark" style={{ opacity: sending ? 0.7 : 1, cursor: sending ? 'wait' : 'pointer', height: 50, padding: '0 26px', borderRadius: 999, border: 'none', background: INK, color: '#fff', fontSize: 15, fontWeight: 500 }}>{sending ? 'Sending…' : 'Send Message'}</button>
                 </div>
               </>
             ) : (
               <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 12, padding: '32px 0' }}>
                 <div style={iconBox(64, 999, HI, INK)}><Icon d={P.check} size={28} sw={2.4} /></div>
                 <span style={{ fontSize: 24, fontWeight: 700 }}>Message sent</span>
-                <span style={{ fontSize: 14, color: SUB }}>Thanks, {c.name.trim().split(' ')[0]}. We’ll reply to {c.email} within one business day.</span>
+                <span style={{ fontSize: 14, color: SUB }}>Thanks, {c.name.trim().split(' ')[0]}. We’ll reply to {c.email} within one business day{forwarded ? ', and we’ve emailed you a copy of your message' : ''}.</span>
                 <button type="button" onClick={() => { setSent(false); setC(blankContact); }} style={{ marginTop: 8, height: 44, padding: '0 20px', borderRadius: 999, border: '1px solid rgba(0,0,0,.16)', background: '#fff', color: INK, fontSize: 14, cursor: 'pointer' }}>Send another</button>
               </div>
             )}

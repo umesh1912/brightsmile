@@ -8,9 +8,33 @@ All headings (h1, h2 and `.heading` titles) share one style taken from the newbr
 
 ```bash
 npm install
-npm run dev       # local dev server
-npm run build     # typecheck + production build to dist/ (static, relative paths)
+cp .env.example .env   # then fill in your SMTP details (see below)
+npm run dev            # website on http://localhost:5173 + API on :8787
+npm run build          # typecheck, build the site to dist/ and the server to dist-server/
+npm start              # production: one Node process serves the site and the API
+npm run email:preview  # writes sample versions of every email to email-previews/
 ```
+
+## Booking and contact forms (server)
+
+The site has a small Node/Express API in `server/`:
+
+| Endpoint | What it does |
+|---|---|
+| `POST /api/appointments` | Validates the booking, refuses times that are already taken (and assigns a real dentist for "first available"), saves it, emails the patient a confirmation with an `.ics` calendar invite, and emails the clinic an alert. |
+| `GET /api/availability?date=YYYY-MM-DD` | Booked slots for a day, so the calendar greys them out. |
+| `GET /api/next-available` | Next open slot for the home page card. |
+| `POST /api/contact` | Validates and saves the message, emails it to the clinic (reply goes straight to the sender) and sends the sender an acknowledgement. |
+
+Spam protection: hidden honeypot field plus per-IP rate limits. Every visitor-supplied value is HTML-escaped in emails.
+
+**Emails** are sent over SMTP, so any provider works (GoDaddy/Microsoft 365, Google Workspace, SendGrid, …). Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` and `CLINIC_EMAIL` in `.env`. With no `SMTP_HOST`, emails are written to `data/outbox/` instead of being sent, which is handy for testing. If sending fails, the booking or message is still saved and the visitor is told to expect a call.
+
+Templates live in `server/emails.ts`: patient booking confirmation, clinic booking alert, patient contact acknowledgement, clinic contact message.
+
+**Data** is stored in `data/store.json` (bookings and messages). Back this file up. It's fine for one practice on one server; move to a database if you ever run several server instances.
+
+**Hosting:** this needs a host that runs Node 18+ (Render, Railway, Fly.io, a VPS, …). Static-only hosting (including GoDaddy's website builder or basic shared hosting) cannot run the API. Point the host at `npm run build` and `npm start`, and set the `.env` values as environment variables there. Keep `data/` on a persistent disk.
 
 ## Structure
 - `src/data.ts` — all content: 10 colour themes, icons, 12 specialties, 4 doctors, facilities, reviews, timeline, image URLs, clinic contact details.
@@ -26,8 +50,9 @@ Themes switch at runtime by setting CSS custom properties on `<html>`; the choic
 Site toggles (top bar, floating "next available" card) are in `CONFIG` in `src/App.tsx`.
 
 ## Placeholder content to replace before launch
-- Booking availability is simulated and confirmations are not sent anywhere — wire `next()` in `pages/Book.tsx` to a scheduling backend.
-- The contact form does not submit anywhere — see the TODO in `pages/Contact.tsx`.
+- The base weekly schedule (`slotOff` in `src/booking.ts`) is a placeholder pattern; replace it with each dentist's real hours. Real bookings are already enforced on top of it.
+- Text-message reminders are not sent automatically; the patient's preference is included in the clinic alert.
+- Video consults: the clinic sends the video link manually (the alert flags it).
 - Doctor photos are Unsplash stock models, not real staff. Doctor languages/years (except Dr. Marsh's 18), the About timeline and values,
   facility amenities/transit notes, "signs you may need it" lists and the rating breakdown are invented.
 - Phone numbers use the fictional 555 range, and the San Francisco address, hours, doctors and reviews all come from the prototype. Replace them with New Brighter Smiles' real details (they live in `src/data.ts`, plus a few strings in the pages).

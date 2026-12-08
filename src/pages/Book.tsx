@@ -1,8 +1,9 @@
-import { CSSProperties, Dispatch, SetStateAction } from 'react';
+import { CSSProperties, Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { api } from '../api';
 import { CLINIC, DOCS, IC, SPECS, specById, docById } from '../data';
 import {
   AFT, BOOKING_WINDOW_DAYS, Booking, MO, MORN, Patient, blankBooking, googleCalUrl, keyOf, longOf,
-  nextAvail, slotOff, today, validate,
+  Taken, durationMin, nextAvail, slotOpen, takenKey, today, validate,
 } from '../booking';
 import { ACC, BG, Crumbs, HI, INK, Icon, P, SUB, Split, TINT, col, grid, h1Style, iconBox, wrap } from '../ui';
 
@@ -36,7 +37,7 @@ export default function Book({ b, setBooking }: { b: Booking; setBooking: Dispat
   };
 
   const specName = specById(b.spec)?.name || '';
-  const docName = b.doc === 'any' ? 'First available' : docById(b.doc)?.name || '';
+  const docName = b.assignedDoc || (b.doc === 'any' ? 'First available' : docById(b.doc)?.name || '');
   const when = b.date && b.time ? `${longOf(b.date)} at ${b.time}` : '';
   const visitLbl = b.visit === 'video' ? 'Video consult' : 'In clinic';
   const sumRows = [
@@ -44,12 +45,19 @@ export default function Book({ b, setBooking }: { b: Booking; setBooking: Dispat
     { k: 'Date & time', v: when }, { k: 'Patient', v: `${f.name}${f.newPt ? ' · New patient' : ''}` },
   ];
 
-  const next = () => {
+  const next = async () => {
+    if (b.submitting) return;
     const err = validate(b);
     if (err) return setBooking((s) => ({ ...s, err }));
-    if (b.step < 4) setB({ step: b.step + 1 });
-    // TODO: submit to the scheduling backend here; the reference is generated client-side for now.
-    else setB({ done: true, ref: 'NG-' + Math.random().toString(36).slice(2, 7).toUpperCase() });
+    if (b.step < 4) return setB({ step: b.step + 1 });
+    setB({ submitting: true });
+    const r = await api<{ ref: string; doc: string; emailSent: boolean }>('appointments', {
+      spec: b.spec, doc: b.doc, visit: b.visit, date: b.date, time: b.time, f: b.f, website: b.website,
+    });
+    if (r.ok) return setBooking((s) => ({ ...s, submitting: false, done: true, ref: r.ref, assignedDoc: r.doc, emailSent: r.emailSent, err: '' }));
+    // Someone else took the slot: send them back to pick another time.
+    if (r.code === 'SLOT_TAKEN') return setBooking((s) => ({ ...s, submitting: false, step: 2, time: null, err: r.error }));
+    setBooking((s) => ({ ...s, submitting: false, err: r.error }));
   };
 
   return (
@@ -124,6 +132,8 @@ export default function Book({ b, setBooking }: { b: Booking; setBooking: Dispat
                     </div>
                   </>
                 )}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={b.website ?? ''}
+                  onChange={(e) => setBooking((s) => ({ ...s, website: e.target.value }))} style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }} />
                 {b.err && <span role="alert" style={{ fontSize: 14, color: '#C2410C', fontWeight: 500 }}>{b.err}</span>}
               </div>
 
@@ -131,8 +141,8 @@ export default function Book({ b, setBooking }: { b: Booking; setBooking: Dispat
                 <div>{b.step > 0 && (
                   <button type="button" onClick={() => setB((B) => ({ step: Math.max(0, B.step - 1) }))} style={{ height: 50, padding: '0 22px', borderRadius: 999, border: '1px solid rgba(0,0,0,.16)', background: '#fff', color: INK, fontSize: 15, fontWeight: 500, cursor: 'pointer' }}>Back</button>
                 )}</div>
-                <button type="button" onClick={next} className="h-dark" style={{ height: 50, padding: '0 28px', borderRadius: 999, border: 'none', background: INK, color: '#fff', fontSize: 15, fontWeight: 500, cursor: 'pointer' }}>
-                  {b.step === 4 ? 'Confirm appointment' : 'Continue'}
+                <button type="button" onClick={next} disabled={b.submitting} aria-busy={b.submitting} className="h-dark" style={{ opacity: b.submitting ? 0.7 : 1, cursor: b.submitting ? 'wait' : 'pointer', height: 50, padding: '0 28px', borderRadius: 999, border: 'none', background: INK, color: '#fff', fontSize: 15, fontWeight: 500 }}>
+                  {b.step === 4 ? (b.submitting ? 'Booking…' : 'Confirm appointment') : 'Continue'}
                 </button>
               </div>
             </div>
@@ -225,7 +235,7 @@ function StepDentist({ b, setB }: StepProps) {
               <span style={{ ...col(3), minWidth: 0 }}>
                 <span style={{ fontSize: 15, fontWeight: 600 }}>{d.name}</span>
                 <span style={{ fontSize: 13, opacity: 0.75 }}>{d.role}</span>
-                <span style={{ fontSize: 12, fontWeight: 600, opacity: 0.9 }}>Next: {nextAvail(d.id)}</span>
+                <span style={{ fontSize: 12, fontWeight: 600, opacity: 0.9 }}>Next: {nextAvail(d.id, b.spec)}</span>
               </span>
             </button>
           );
@@ -242,8 +252,18 @@ function StepWhen({ b, setB }: StepProps) {
   const maxM = (max.getFullYear() - T.getFullYear()) * 12 + max.getMonth() - T.getMonth();
   const dim = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
   const navBtn = (dis: boolean): CSSProperties => ({ width: 38, height: 38, borderRadius: 999, border: '1px solid rgba(0,0,0,.14)', background: '#fff', color: INK, cursor: dis ? 'default' : 'pointer', opacity: dis ? 0.35 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center' });
+  const [taken, setTaken] = useState<{ date: string; set: Taken } | null>(null);
+  useEffect(() => {
+    if (!b.date) return;
+    let live = true;
+    api<{ taken: { time: string; doc: string }[] }>('availability?date=' + b.date).then((r) => {
+      if (live) setTaken({ date: b.date!, set: new Set(r.ok ? r.taken.map((x) => takenKey(b.date!, x.time, x.doc)) : []) });
+    });
+    return () => { live = false; };
+  }, [b.date]);
+  const loading = !!b.date && taken?.date !== b.date;
   const slotBtns = (arr: string[]) => arr.map((t, i) => {
-    const off = !b.date || slotOff(b.date, b.doc, t, i);
+    const off = !b.date || loading || !slotOpen(b.date, b.doc, b.spec, t, i, taken?.set);
     return (
       <button key={t} type="button" disabled={off} aria-pressed={b.time === t} onClick={() => !off && setB({ time: t })}
         style={{ height: 44, borderRadius: 999, fontSize: 14, fontWeight: 500, cursor: off ? 'not-allowed' : 'pointer', opacity: off ? 0.35 : 1, textDecoration: off ? 'line-through' : 'none', ...sel(b.time === t) }}>{t}</button>
@@ -285,7 +305,7 @@ function StepWhen({ b, setB }: StepProps) {
             <div style={{ padding: 28, borderRadius: 24, background: BG, fontSize: 15, color: SUB, textAlign: 'center' }}>Select a date to see available times.</div>
           ) : (
             <>
-              <span style={{ fontSize: 16, fontWeight: 700 }}>{longOf(b.date)}</span>
+              <span style={{ fontSize: 16, fontWeight: 700 }}>{longOf(b.date)}{loading && <span style={{ fontWeight: 400, color: SUB, fontSize: 14 }}> · checking availability…</span>}</span>
               <span style={slotHead}>Morning</span>
               <div style={slotGrid}>{slotBtns(MORN)}</div>
               <span style={slotHead}>Afternoon</span>
@@ -299,7 +319,7 @@ function StepWhen({ b, setB }: StepProps) {
 }
 
 function Done({ b, sumRows, specName, onReset }: { b: Booking; sumRows: { k: string; v: string }[]; specName: string; onReset: () => void }) {
-  const gcal = googleCalUrl(b, `${specName} – New Brighter Smiles`, `${CLINIC.street}, ${CLINIC.city}`);
+  const gcal = googleCalUrl(b.date, b.time, durationMin(specById(b.spec)?.len || ''), `${specName} – New Brighter Smiles`, b.visit === 'video' ? 'Video consult' : `New Brighter Smiles, ${CLINIC.street}, ${CLINIC.city}`);
   return (
     <div style={{ background: '#fff', borderRadius: 40, padding: 'clamp(32px,6vw,72px) clamp(20px,5vw,64px)', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 18, maxWidth: 820, width: '100%', margin: '0 auto' }}>
       <div style={iconBox(80, 999, HI, INK)}><Icon d={P.check} size={36} sw={2.4} /></div>
@@ -312,7 +332,13 @@ function Done({ b, sumRows, specName, onReset }: { b: Booking; sumRows: { k: str
           </div>
         ))}
       </div>
-      <span style={{ fontSize: 14, color: SUB }}>A confirmation has been sent to {b.f.email}.</span>
+      {b.emailSent ? (
+        <span style={{ fontSize: 14, color: SUB }}>We’ve emailed your confirmation and a calendar invite to <strong style={{ color: INK }}>{b.f.email}</strong>. Can’t find it? Check your spam folder.</span>
+      ) : (
+        <span role="status" style={{ fontSize: 14, color: '#7C2D12', background: '#FFF1E6', padding: '12px 16px', borderRadius: 16 }}>
+          Your appointment is booked, but we couldn’t send the confirmation email. Please note your reference <strong>{b.ref}</strong>; our front desk will contact you, or call {CLINIC.phone}.
+        </span>
+      )}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
         <a href={gcal} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: 50, padding: '0 22px', borderRadius: 999, background: INK, color: '#fff', fontWeight: 500 }}>Add to Google Calendar</a>
         <button type="button" onClick={onReset} style={{ height: 50, padding: '0 22px', borderRadius: 999, border: '1px solid rgba(0,0,0,.16)', background: '#fff', color: INK, fontSize: 15, fontWeight: 500, cursor: 'pointer' }}>Book another</button>

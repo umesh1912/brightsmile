@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { DOCS, GALLERY, IMG, SPECS, TESTI, WHYS, specById } from '../data';
 import { nextAvail } from '../booking';
+import { api } from '../api';
 import { ACC, ArrowBtn, Btn, HI, INK, Icon, P, Photo, SUB, Split, TINT, Eyebrow, col, grid, h1Style, h2Style, iconBox, wrap } from '../ui';
 import { SpecCard } from './Specialties';
 
@@ -101,6 +102,8 @@ const FEATURED = ['cosmetic', 'invisalign', 'implants', 'whitening', 'ortho', 'p
 const SLIDE_MS = 5500;
 
 function Hero({ showFloat }: { showFloat: boolean }) {
+  const [next, setNext] = useState(() => nextAvail('any'));
+  useEffect(() => { api<{ next: string }>('next-available').then((r) => { if (r.ok && r.next) setNext(r.next); }); }, []);
   const check = (t: string) => (
     <span key={t} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
       <Icon d={P.check} size={18} sw={2.2} style={{ color: ACC }} />{t}
@@ -134,7 +137,7 @@ function Hero({ showFloat }: { showFloat: boolean }) {
               <span style={{ fontSize: 12, opacity: 0.75, display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ width: 7, height: 7, borderRadius: 999, background: HI }} />Next available
               </span>
-              <span className="heading" style={{ fontSize: 20, lineHeight: 1.2 }}>{nextAvail('any')}</span>
+              <span className="heading" style={{ fontSize: 20, lineHeight: 1.2 }}>{next}</span>
               <a href="#/book" style={{ display: 'inline-flex', justifyContent: 'center', height: 40, alignItems: 'center', borderRadius: 999, background: HI, color: INK, fontSize: 14, fontWeight: 600 }}>Reserve a slot</a>
             </div>
           )}
