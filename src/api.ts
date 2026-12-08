@@ -11,7 +11,13 @@ export async function api<T>(path: string, body?: unknown): Promise<ApiResult<T>
       body: JSON.stringify(body),
     });
     const data = await res.json().catch(() => null);
-    if (!data) return { ok: false, error: NETWORK_ERROR };
+    if (!data) {
+      // Got a reply, but not from our API: the site is being served without its Node server
+      // (e.g. deployed as a static site, or `vite` running without `npm run dev`).
+      console.error(`[New Brighter Smiles] /api/${path} returned HTTP ${res.status} without JSON. The booking/contact server is not running behind this site. ` +
+        'Deploy it as a Web Service (Render: New → Blueprint), or run `npm run dev` locally. See README → Deploying on Render.');
+      return { ok: false, error: NETWORK_ERROR };
+    }
     return data as ApiResult<T>;
   } catch {
     return { ok: false, error: NETWORK_ERROR };

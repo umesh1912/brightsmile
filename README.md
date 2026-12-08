@@ -38,9 +38,13 @@ Templates live in `server/emails.ts`: patient booking confirmation, clinic booki
 
 ### Deploying on Render
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/umesh1912/brightsmile)
+
+> Don't create a **Static Site** for this repo: a static site has no server, so booking and contact forms fail with "We couldn't reach our booking system". It must be a **Web Service**, which the Blueprint creates.
+
 `render.yaml` is a Render Blueprint that sets everything up: build/start commands, health check, a 1 GB persistent disk for `data/`, and the environment variables.
 
-1. On render.com: **New → Blueprint**, connect GitHub and pick this repository.
+1. Click **Deploy to Render** above (or on render.com: **New → Blueprint**, connect GitHub and pick this repository).
 2. Fill in the values Render asks for: `CLINIC_EMAIL`, `MAIL_FROM`, `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` (and `SITE_URL` once you have a custom domain; leave it empty to use the `onrender.com` address).
 3. Click **Apply**. Every push to `main` redeploys automatically.
 4. Check `https://<your-service>.onrender.com/api/health` shows `"emailMode":"smtp"`, then make a test booking.
